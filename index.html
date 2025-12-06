@@ -1,0 +1,3320 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUBT Matrimony - Find Your Perfect Match</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&amp;family=Poppins:wght@300;400;600&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --neon-green: #00ff88;
+      --neon-bright: #39ff14;
+      --neon-cyan: #00ffff;
+      --neon-pink: #ff00ff;
+      --neon-yellow: #ffff00;
+      --dark-bg: #0a0a0a;
+      --card-bg: rgba(0, 255, 136, 0.05);
+      --glass-bg: rgba(15, 15, 15, 0.8);
+      --text-primary: #f5f5f5;
+      --text-secondary: #aaaaaa;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--dark-bg);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      width: 100%;
+      height: 100%;
+    }
+
+    html {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Animated Background */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0a0a0a 100%);
+      overflow: hidden;
+    }
+
+    .animated-bg::before {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(0, 255, 136, 0.1) 2px, transparent 2px);
+      background-size: 50px 50px;
+      animation: moveGrid 20s linear infinite;
+    }
+
+    @keyframes moveGrid {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(50px, 50px); }
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.4;
+      animation: float 15s ease-in-out infinite;
+    }
+
+    .glow-orb:nth-child(1) {
+      width: 300px;
+      height: 300px;
+      background: var(--neon-green);
+      top: 20%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .glow-orb:nth-child(2) {
+      width: 250px;
+      height: 250px;
+      background: var(--neon-cyan);
+      top: 60%;
+      right: 15%;
+      animation-delay: 3s;
+    }
+
+    .glow-orb:nth-child(3) {
+      width: 200px;
+      height: 200px;
+      background: var(--neon-pink);
+      bottom: 20%;
+      left: 50%;
+      animation-delay: 6s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(50px, -50px) scale(1.1); }
+      66% { transform: translate(-50px, 50px) scale(0.9); }
+    }
+
+    /* Loading Screen */
+    #loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--dark-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      animation: fadeOut 0.5s ease 2s forwards;
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    .loader-ring {
+      width: 100px;
+      height: 100px;
+      border: 4px solid transparent;
+      border-top-color: var(--neon-green);
+      border-right-color: var(--neon-cyan);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      box-shadow: 0 0 30px var(--neon-green);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loader-logo {
+      margin-top: 30px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      background: linear-gradient(45deg, var(--neon-green), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: glow 2s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { filter: drop-shadow(0 0 20px var(--neon-green)); }
+      50% { filter: drop-shadow(0 0 40px var(--neon-cyan)); }
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 2px solid var(--neon-green);
+      padding: 15px 0;
+      z-index: 1000;
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.3), 0 4px 30px rgba(0, 0, 0, 0.8);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 26px;
+      font-weight: 900;
+      background: linear-gradient(45deg, var(--neon-green), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      filter: drop-shadow(0 0 10px var(--neon-green));
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+
+    .nav-links a:hover {
+      color: var(--neon-cyan);
+      background: rgba(0, 255, 255, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: 2px solid var(--neon-green);
+      color: var(--neon-green);
+      font-size: 24px;
+      cursor: pointer;
+      padding: 5px 10px;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-menu-btn:hover {
+      background: var(--neon-green);
+      color: var(--dark-bg);
+      box-shadow: 0 0 20px var(--neon-green);
+    }
+
+    .user-profile-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      max-width: 1000px;
+      padding: 60px 20px;
+      animation: fadeInUp 1s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-logo {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 30px;
+      background: var(--glass-bg);
+      border: 4px solid var(--neon-green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 72px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      box-shadow: 0 0 60px rgba(0, 255, 136, 0.6), inset 0 0 30px rgba(0, 255, 136, 0.2);
+      animation: pulse 3s ease-in-out infinite;
+      position: relative;
+    }
+
+    .hero-logo::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid var(--neon-cyan);
+      animation: ripple 3s ease-out infinite;
+    }
+
+    @keyframes ripple {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.3); opacity: 0; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 60px rgba(0, 255, 136, 0.6); }
+      50% { transform: scale(1.05); box-shadow: 0 0 80px rgba(0, 255, 136, 0.8), 0 0 100px rgba(0, 255, 255, 0.5); }
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 72px;
+      font-weight: 900;
+      background: linear-gradient(45deg, var(--neon-green), var(--neon-cyan), var(--neon-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      animation: textGlow 3s ease-in-out infinite;
+      letter-spacing: 2px;
+    }
+
+    @keyframes textGlow {
+      0%, 100% { filter: drop-shadow(0 0 20px var(--neon-green)); }
+      33% { filter: drop-shadow(0 0 30px var(--neon-cyan)); }
+      66% { filter: drop-shadow(0 0 30px var(--neon-pink)); }
+    }
+
+    .hero-subtitle {
+      font-size: 24px;
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .neon-btn {
+      padding: 18px 45px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--dark-bg);
+      background: var(--neon-green);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      box-shadow: 0 0 30px var(--neon-green);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .neon-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .neon-btn:hover::before {
+      width: 400px;
+      height: 400px;
+    }
+
+    .neon-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 40px var(--neon-cyan), 0 0 60px var(--neon-cyan), 0 10px 40px rgba(0, 255, 255, 0.4);
+      background: var(--neon-cyan);
+    }
+
+    .neon-btn-outline {
+      background: transparent;
+      color: var(--neon-green);
+      border: 3px solid var(--neon-green);
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+    }
+
+    .neon-btn-outline:hover {
+      background: var(--neon-pink);
+      color: var(--dark-bg);
+      border-color: var(--neon-pink);
+      box-shadow: 0 0 40px var(--neon-pink), 0 0 60px var(--neon-pink);
+    }
+
+    /* Features Section */
+    .features {
+      padding: 120px 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 48px;
+      font-weight: 900;
+      text-align: center;
+      background: linear-gradient(45deg, var(--neon-green), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 70px;
+      filter: drop-shadow(0 0 20px var(--neon-green));
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+    }
+
+    .feature-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border: 2px solid transparent;
+      border-radius: 25px;
+      padding: 45px 35px;
+      text-align: center;
+      transition: all 0.4s ease;
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+      animation: fadeIn 0.6s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+      transform: rotate(45deg);
+      transition: all 0.6s ease;
+    }
+
+    .feature-card:hover::before {
+      left: 100%;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .feature-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 0 40px rgba(0, 255, 255, 0.5), 0 0 60px rgba(0, 255, 255, 0.3);
+      border-color: var(--neon-cyan);
+    }
+
+    .feature-icon {
+      font-size: 60px;
+      margin-bottom: 25px;
+      filter: drop-shadow(0 0 15px var(--neon-green));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .feature-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      color: var(--neon-green);
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .feature-card p {
+      color: var(--text-secondary);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    /* Stats Section */
+    .stats {
+      padding: 100px 20px;
+      background: linear-gradient(135deg, rgba(0, 255, 136, 0.05), rgba(0, 255, 255, 0.05));
+      border-top: 2px solid var(--neon-green);
+      border-bottom: 2px solid var(--neon-green);
+      position: relative;
+    }
+
+    .stats::before,
+    .stats::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 2px;
+      left: 0;
+      background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+    }
+
+    .stats::before { top: 0; }
+    .stats::after { bottom: 0; }
+
+    .stats-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 50px;
+      text-align: center;
+    }
+
+    .stat-item {
+      position: relative;
+      padding: 30px 20px;
+      background: var(--glass-bg);
+      border-radius: 20px;
+      border: 2px solid rgba(0, 255, 136, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .stat-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 40px rgba(0, 255, 136, 0.4);
+      border-color: var(--neon-green);
+    }
+
+    .stat-item h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 56px;
+      background: linear-gradient(45deg, var(--neon-green), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 15px;
+      animation: countUp 2s ease-out;
+      font-weight: 900;
+    }
+
+    @keyframes countUp {
+      from { opacity: 0; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .stat-item p {
+      color: var(--text-secondary);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* Success Stories */
+    .success-stories {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 100px 20px;
+    }
+
+    .story-card {
+      background: var(--glass-bg);
+      border: 2px solid var(--neon-pink);
+      border-radius: 25px;
+      padding: 40px;
+      box-shadow: 0 0 30px rgba(255, 0, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .story-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 50px rgba(255, 0, 255, 0.5);
+    }
+
+    .story-avatars {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .story-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 3px solid var(--neon-pink);
+      box-shadow: 0 0 20px var(--neon-pink);
+      object-fit: cover;
+    }
+
+    /* How It Works */
+    .how-it-works {
+      padding: 120px 20px;
+    }
+
+    .step-card {
+      position: relative;
+      padding-top: 40px;
+    }
+
+    /* Auth Pages */
+    .page-container {
+      display: none;
+      min-height: 100%;
+      padding-top: 80px;
+    }
+
+    .page-container.active {
+      display: block;
+    }
+
+    .auth-container {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+    }
+
+    .auth-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 3px solid var(--neon-green);
+      border-radius: 30px;
+      padding: 50px;
+      max-width: 550px;
+      width: 100%;
+      box-shadow: 0 0 60px rgba(0, 255, 136, 0.4);
+      animation: scaleIn 0.5s ease;
+    }
+
+    @keyframes scaleIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .auth-card h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 36px;
+      background: linear-gradient(45deg, var(--neon-green), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+      margin-bottom: 35px;
+      filter: drop-shadow(0 0 15px var(--neon-green));
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(0, 255, 136, 0.05);
+      border: 2px solid var(--neon-green);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .form-group select option {
+      background: var(--dark-bg);
+      color: var(--text-primary);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      box-shadow: 0 0 25px rgba(0, 255, 136, 0.4);
+      border-color: var(--neon-bright);
+      background: rgba(0, 255, 136, 0.08);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .auth-btn {
+      width: 100%;
+      padding: 16px;
+      margin-top: 15px;
+      font-size: 18px;
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: 25px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .auth-footer a {
+      color: var(--neon-green);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .auth-footer a:hover {
+      color: var(--neon-cyan);
+      text-shadow: 0 0 10px var(--neon-cyan);
+    }
+
+    .demo-section {
+      margin-top: 30px;
+      padding: 25px;
+      background: rgba(0, 255, 136, 0.1);
+      border: 2px solid var(--neon-green);
+      border-radius: 15px;
+    }
+
+    .demo-section h3 {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--neon-green);
+      font-size: 20px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .demo-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .demo-login {
+      padding: 14px;
+      font-size: 16px;
+    }
+
+    /* Dashboard */
+    .dashboard-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 50px 20px;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .dashboard-header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 42px;
+      background: linear-gradient(45deg, var(--neon-green), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 15px var(--neon-green));
+    }
+
+    .profile-actions {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .small-btn {
+      padding: 12px 25px;
+      font-size: 15px;
+    }
+
+    .user-profile-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border: 3px solid var(--neon-green);
+      border-radius: 30px;
+      padding: 50px;
+      margin-bottom: 50px;
+      box-shadow: 0 0 40px rgba(0, 255, 136, 0.3);
+      animation: fadeIn 0.5s ease;
+    }
+
+    .profile-header {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+
+    .profile-avatar {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 4px solid var(--neon-green);
+      box-shadow: 0 0 40px rgba(0, 255, 136, 0.6);
+      object-fit: cover;
+      animation: rotate360 20s linear infinite;
+    }
+
+    @keyframes rotate360 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .profile-info h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 32px;
+      color: var(--neon-green);
+      margin-bottom: 15px;
+    }
+
+    .profile-info p {
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .verified-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      background: #000;
+      color: white;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-left: 12px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+      animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes ping {
+      75%, 100% {
+        transform: scale(1.15);
+        opacity: 0.8;
+      }
+    }
+
+    /* Browse Profiles */
+    .filters {
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border: 2px solid var(--neon-green);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 40px;
+    }
+
+    .filters h3 {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--neon-green);
+      margin-bottom: 25px;
+      font-size: 24px;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+
+    .profiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 35px;
+    }
+
+    .profile-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border: 2px solid var(--neon-green);
+      border-radius: 25px;
+      padding: 30px;
+      transition: all 0.4s ease;
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+      cursor: pointer;
+      animation: slideUp 0.5s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .profile-card:hover::before {
+      left: 100%;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .profile-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 0 40px rgba(0, 255, 255, 0.5), 0 0 60px rgba(0, 255, 255, 0.3);
+      border-color: var(--neon-cyan);
+    }
+
+    .profile-card-avatar {
+      width: 100%;
+      height: 280px;
+      border-radius: 20px;
+      border: 3px solid var(--neon-green);
+      margin-bottom: 25px;
+      object-fit: cover;
+      transition: all 0.3s ease;
+    }
+
+    .profile-card:hover .profile-card-avatar {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(0, 255, 136, 0.6);
+    }
+
+    .profile-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      color: var(--neon-green);
+      margin-bottom: 12px;
+    }
+
+    .profile-card p {
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    .profile-card-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .icon-btn {
+      flex: 1;
+      padding: 12px;
+      background: transparent;
+      border: 2px solid var(--neon-green);
+      border-radius: 12px;
+      color: var(--neon-green);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 22px;
+    }
+
+    .icon-btn:hover {
+      background: var(--neon-cyan);
+      color: var(--dark-bg);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 15px var(--neon-cyan), 0 0 25px var(--neon-cyan);
+      transform: scale(1.15);
+    }
+
+    .icon-btn.liked {
+      background: var(--neon-green);
+      color: var(--dark-bg);
+      animation: heartbeat 1s ease infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.15); }
+      50% { transform: scale(1); }
+    }
+
+    /* Messages Page Styles */
+    .messages-container {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 25px;
+      height: calc(100vh - 180px);
+      max-height: 800px;
+    }
+
+    .messages-sidebar {
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border: 2px solid var(--neon-green);
+      border-radius: 25px;
+      padding: 25px;
+      overflow-y: auto;
+    }
+
+    .messages-sidebar h3 {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--neon-green);
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    .conversation-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .conversation-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px;
+      background: rgba(0, 255, 136, 0.05);
+      border: 2px solid transparent;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .conversation-item:hover {
+      background: rgba(0, 255, 136, 0.1);
+      border-color: var(--neon-green);
+      transform: translateX(5px);
+    }
+
+    .conversation-item.active {
+      background: rgba(0, 255, 136, 0.15);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+    }
+
+    .conversation-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid var(--neon-green);
+      object-fit: cover;
+    }
+
+    .conversation-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .conversation-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .conversation-preview {
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .unread-badge {
+      background: var(--neon-cyan);
+      color: var(--dark-bg);
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 0 15px var(--neon-cyan);
+    }
+
+    .chat-window {
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border: 2px solid var(--neon-green);
+      border-radius: 25px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 20px 25px;
+      border-bottom: 2px solid rgba(0, 255, 136, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: rgba(0, 255, 136, 0.05);
+    }
+
+    .chat-header-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid var(--neon-green);
+      object-fit: cover;
+    }
+
+    .chat-header-info h3 {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--neon-green);
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .online-status {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 25px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .message-group {
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    .message-group.own {
+      flex-direction: row-reverse;
+    }
+
+    .message-avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      border: 2px solid var(--neon-green);
+      object-fit: cover;
+    }
+
+    .message-content {
+      max-width: 60%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .message-bubble {
+      padding: 12px 18px;
+      border-radius: 18px;
+      background: rgba(0, 255, 136, 0.1);
+      border: 1px solid rgba(0, 255, 136, 0.3);
+      color: var(--text-primary);
+      word-wrap: break-word;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .message-group.own .message-bubble {
+      background: rgba(0, 255, 255, 0.15);
+      border-color: rgba(0, 255, 255, 0.4);
+    }
+
+    .message-time {
+      font-size: 11px;
+      color: var(--text-secondary);
+      padding: 0 8px;
+    }
+
+    .chat-input-container {
+      padding: 20px 25px;
+      border-top: 2px solid rgba(0, 255, 136, 0.2);
+      background: rgba(0, 255, 136, 0.03);
+    }
+
+    .chat-input-wrapper {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 14px 20px;
+      background: rgba(0, 255, 136, 0.05);
+      border: 2px solid var(--neon-green);
+      border-radius: 25px;
+      color: var(--text-primary);
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      resize: none;
+      max-height: 120px;
+      min-height: 48px;
+    }
+
+    .chat-input:focus {
+      outline: none;
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+      border-color: var(--neon-cyan);
+    }
+
+    .send-button {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--neon-green);
+      border: none;
+      color: var(--dark-bg);
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px var(--neon-green);
+    }
+
+    .send-button:hover {
+      background: var(--neon-cyan);
+      box-shadow: 0 0 30px var(--neon-cyan);
+      transform: scale(1.1);
+    }
+
+    .send-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .empty-chat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      color: var(--text-secondary);
+      text-align: center;
+      padding: 40px;
+    }
+
+    .empty-chat-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+      opacity: 0.6;
+    }
+
+    .empty-chat h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      color: var(--neon-green);
+      margin-bottom: 12px;
+    }
+
+    /* Notification Toast */
+    .toast {
+      position: fixed;
+      top: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10000;
+      padding: 20px 40px;
+      border-radius: 50px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+      animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+      from { transform: translate(-50%, -100px); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+
+    .toast-success {
+      background: var(--neon-green);
+      color: var(--dark-bg);
+      box-shadow: 0 0 30px var(--neon-green);
+    }
+
+    .toast-error {
+      background: #ff0040;
+      color: white;
+      box-shadow: 0 0 30px #ff0040;
+    }
+
+    .toast-match {
+      background: var(--neon-yellow);
+      color: var(--dark-bg);
+      box-shadow: 0 0 40px var(--neon-yellow);
+      font-size: 18px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--text-secondary);
+    }
+
+    .empty-state-icon {
+      font-size: 80px;
+      margin-bottom: 25px;
+      opacity: 0.6;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .empty-state h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 28px;
+      color: var(--neon-green);
+      margin-bottom: 15px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 50px 20px;
+      text-align: center;
+      border-top: 2px solid var(--neon-green);
+      background: rgba(0, 0, 0, 0.9);
+    }
+
+    footer p {
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    footer a {
+      color: var(--neon-green);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    footer a:hover {
+      color: var(--neon-cyan);
+      text-shadow: 0 0 10px var(--neon-cyan);
+    }
+
+    /* Admin Panel */
+    .admin-tabs {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 35px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 14px 28px;
+      background: transparent;
+      border: 2px solid var(--neon-green);
+      border-radius: 12px;
+      color: var(--neon-green);
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 15px;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--neon-green);
+      color: var(--dark-bg);
+      box-shadow: 0 0 25px var(--neon-green);
+    }
+
+    .admin-table {
+      width: 100%;
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border: 2px solid var(--neon-green);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .admin-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .admin-table th {
+      background: rgba(0, 255, 136, 0.2);
+      padding: 18px;
+      text-align: left;
+      color: var(--neon-green);
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .admin-table td {
+      padding: 18px;
+      border-top: 1px solid rgba(0, 255, 136, 0.2);
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .admin-table tr:hover {
+      background: rgba(0, 255, 136, 0.05);
+    }
+
+    .table-btn {
+      padding: 8px 16px;
+      font-size: 13px;
+      margin-right: 8px;
+    }
+
+    /* Matches Page */
+    .matches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 35px;
+    }
+
+    .match-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border: 2px solid var(--neon-green);
+      border-radius: 25px;
+      padding: 30px;
+      box-shadow: 0 0 35px rgba(0, 255, 136, 0.3);
+      animation: scaleIn 0.5s ease;
+    }
+
+    .match-badge {
+      display: inline-block;
+      padding: 10px 20px;
+      background: var(--neon-yellow);
+      color: var(--dark-bg);
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      box-shadow: 0 0 15px var(--neon-yellow), 0 0 25px rgba(255, 255, 0, 0.5);
+      animation: bounce 2s ease infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .contact-info {
+      background: rgba(0, 255, 136, 0.1);
+      border: 2px solid var(--neon-green);
+      border-radius: 18px;
+      padding: 25px;
+      margin-top: 25px;
+    }
+
+    .contact-info h3 {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--neon-green);
+      margin-bottom: 18px;
+      font-size: 20px;
+    }
+
+    .info-row {
+      display: flex;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+
+    .info-label {
+      font-weight: 600;
+      color: var(--text-primary);
+      min-width: 130px;
+      font-size: 15px;
+    }
+
+    .info-value {
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    /* Single Profile View */
+    .single-profile {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .single-profile-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border: 3px solid var(--neon-green);
+      border-radius: 30px;
+      padding: 50px;
+      box-shadow: 0 0 50px rgba(0, 255, 136, 0.3);
+    }
+
+    .profile-detail-header {
+      display: flex;
+      gap: 50px;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+    }
+
+    .profile-detail-avatar {
+      width: 280px;
+      height: 280px;
+      border-radius: 25px;
+      border: 4px solid var(--neon-green);
+      box-shadow: 0 0 50px rgba(0, 255, 136, 0.5);
+      object-fit: cover;
+    }
+
+    .profile-detail-info {
+      flex: 1;
+      min-width: 320px;
+    }
+
+    .profile-detail-info h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 42px;
+      background: linear-gradient(45deg, var(--neon-green), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 0 15px var(--neon-green));
+    }
+
+    .profile-actions-row {
+      display: flex;
+      gap: 18px;
+      margin-top: 35px;
+      flex-wrap: wrap;
+    }
+
+    .locked-message {
+      color: var(--text-secondary);
+      font-style: italic;
+      text-align: center;
+      padding: 30px;
+      font-size: 16px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100% - 70px);
+        background: rgba(10, 10, 10, 0.98);
+        flex-direction: column;
+        padding: 50px 20px;
+        gap: 25px;
+        transition: left 0.3s ease;
+        border-top: 2px solid var(--neon-green);
+      }
+
+      .nav-links.active {
+        left: 0;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .user-profile-nav {
+        position: absolute;
+        right: 70px;
+      }
+
+      .user-profile-nav span {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      .hero-subtitle {
+        font-size: 18px;
+      }
+
+      .hero-logo {
+        width: 140px;
+        height: 140px;
+        font-size: 56px;
+      }
+
+      .section-title {
+        font-size: 36px;
+      }
+
+      .features-grid,
+      .profiles-grid,
+      .matches-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-header,
+      .profile-detail-header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .profile-detail-avatar {
+        width: 100%;
+        max-width: 280px;
+        margin: 0 auto;
+      }
+
+      .dashboard-header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .profile-actions {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .admin-table {
+        overflow-x: auto;
+      }
+
+      .messages-container {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .messages-sidebar {
+        max-height: 300px;
+      }
+
+      .chat-window {
+        height: 500px;
+      }
+
+      .message-content {
+        max-width: 80%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .neon-btn {
+        width: 100%;
+      }
+
+      .filter-row {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-card {
+        padding: 35px 25px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Animated Background -->
+  <div class="animated-bg">
+   <div class="glow-orb"></div>
+   <div class="glow-orb"></div>
+   <div class="glow-orb"></div>
+  </div><!-- Loading Screen -->
+  <div id="loader">
+   <div class="loader-ring"></div>
+   <div class="loader-logo">
+    BUBT Matrimony
+   </div>
+  </div><!-- Navigation -->
+  <nav>
+   <div class="nav-container"><a class="nav-logo" onclick="showPage('home')">BUBT Matrimony</a> <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+    <ul class="nav-links" id="navLinks">
+     <li><a href="#" onclick="showPage('home')">Home</a></li>
+     <li id="browseNav" style="display:none;"><a href="#" onclick="showPage('browse')">Browse</a></li>
+     <li id="dashboardNav" style="display:none;"><a href="#" onclick="showPage('dashboard')">Dashboard</a></li>
+     <li id="friendsNav" style="display:none;"><a href="#" onclick="showPage('friends')">Friends</a></li>
+     <li id="requestsNav" style="display:none;"><a href="#" onclick="showPage('requests')">Requests <span id="requestBadge" style="display:none; background: var(--neon-pink); color: var(--dark-bg); padding: 2px 8px; border-radius: 10px; font-size: 12px; margin-left: 5px; font-weight: 700;"></span></a></li>
+     <li id="messagesNav" style="display:none;"><a href="#" onclick="showPage('messages')">Messages <span id="messageBadge" style="display:none; background: var(--neon-cyan); color: var(--dark-bg); padding: 2px 8px; border-radius: 10px; font-size: 12px; margin-left: 5px; font-weight: 700;"></span></a></li>
+     <li id="adminNav" style="display:none;"><a href="#" onclick="showPage('admin')">Admin</a></li>
+     <li id="loginNav"><a href="#" onclick="showPage('login')">Login</a></li>
+     <li id="registerNav"><a href="#" onclick="showPage('register')">Register</a></li>
+     <li id="logoutNav" style="display:none;"><a href="#" onclick="logout()">Logout</a></li>
+    </ul>
+    <div id="userProfile" class="user-profile-nav" style="display:none;"><img id="navUserAvatar" src="" alt="User" style="width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--neon-green); box-shadow: 0 0 15px var(--neon-green); cursor: pointer; object-fit: cover;" onclick="showPage('dashboard')"> <span id="navUserName" style="color: var(--neon-green); font-weight: 600; margin-left: 12px; cursor: pointer; font-family: 'Orbitron', sans-serif; font-size: 15px;" onclick="showPage('dashboard')"></span>
+    </div>
+   </div>
+  </nav><!-- HOME PAGE -->
+  <div id="homePage" class="page-container active">
+   <section class="hero">
+    <div class="hero-content">
+     <div class="hero-logo">
+      B
+     </div>
+     <h1>BUBT Matrimony</h1>
+     <p class="hero-subtitle">Find your perfect match within the BUBT community. Connect with verified members, build meaningful relationships, and start your journey together.</p>
+     <div class="hero-buttons"><a href="#" class="neon-btn" onclick="showPage('register')">Get Started</a> <a href="#" class="neon-btn neon-btn-outline" onclick="showPage('login')">Sign In</a>
+     </div>
+    </div>
+   </section>
+   <section class="features">
+    <h2 class="section-title">Why Choose Us?</h2>
+    <div class="features-grid">
+     <div class="feature-card">
+      <div class="feature-icon">
+       ✓
+      </div>
+      <h3>Verified Profiles</h3>
+      <p>All profiles are verified by admins to ensure authenticity and safety for all members.</p>
+     </div>
+     <div class="feature-card">
+      <div class="feature-icon">
+       ❤️
+      </div>
+      <h3>Smart Matching</h3>
+      <p>Find compatible matches based on department, batch, and shared interests.</p>
+     </div>
+     <div class="feature-card">
+      <div class="feature-icon">
+       🔒
+      </div>
+      <h3>Privacy First</h3>
+      <p>Your contact information is only visible after mutual matching occurs.</p>
+     </div>
+     <div class="feature-card">
+      <div class="feature-icon">
+       💬
+      </div>
+      <h3>Easy Communication</h3>
+      <p>Connect with matches instantly through our secure platform.</p>
+     </div>
+     <div class="feature-card">
+      <div class="feature-icon">
+       🎓
+      </div>
+      <h3>BUBT Community</h3>
+      <p>Exclusively for BUBT students and alumni from all departments.</p>
+     </div>
+     <div class="feature-card">
+      <div class="feature-icon">
+       ⚡
+      </div>
+      <h3>Fast &amp; Secure</h3>
+      <p>Lightning-fast experience with top-notch security and encryption.</p>
+     </div>
+    </div>
+   </section>
+   <section class="stats">
+    <div class="stats-grid">
+     <div class="stat-item">
+      <h2>500+</h2>
+      <p>Active Users</p>
+     </div>
+     <div class="stat-item">
+      <h2>250+</h2>
+      <p>Successful Matches</p>
+     </div>
+     <div class="stat-item">
+      <h2>450+</h2>
+      <p>Verified Profiles</p>
+     </div>
+     <div class="stat-item">
+      <h2>15+</h2>
+      <p>Departments</p>
+     </div>
+    </div>
+   </section>
+   <section class="features success-stories">
+    <h2 class="section-title">Success Stories</h2>
+    <div class="features-grid">
+     <div class="story-card">
+      <div class="story-avatars"><img src="https://i.pravatar.cc/80?img=5" alt="User" class="story-avatar"> <img src="https://i.pravatar.cc/80?img=12" alt="User" class="story-avatar">
+      </div>
+      <h3 style="color: var(--neon-pink); font-family: 'Orbitron', sans-serif; margin-bottom: 10px;">Ayesha &amp; Farhan</h3>
+      <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 15px;">Matched in Spring 2023</p>
+      <p>"We found each other through BUBT Matrimony and couldn't be happier! The platform made it easy to connect with someone from our community."</p>
+     </div>
+     <div class="story-card">
+      <div class="story-avatars"><img src="https://i.pravatar.cc/80?img=9" alt="User" class="story-avatar"> <img src="https://i.pravatar.cc/80?img=13" alt="User" class="story-avatar">
+      </div>
+      <h3 style="color: var(--neon-cyan); font-family: 'Orbitron', sans-serif; margin-bottom: 10px;">Nadia &amp; Rakib</h3>
+      <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 15px;">Matched in Fall 2023</p>
+      <p>"The verification process gave us confidence. We're grateful for this platform bringing BUBT alumni together!"</p>
+     </div>
+     <div class="story-card">
+      <div class="story-avatars"><img src="https://i.pravatar.cc/80?img=10" alt="User" class="story-avatar"> <img src="https://i.pravatar.cc/80?img=33" alt="User" class="story-avatar">
+      </div>
+      <h3 style="color: var(--neon-green); font-family: 'Orbitron', sans-serif; margin-bottom: 10px;">Sadia &amp; Ahmed</h3>
+      <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 15px;">Matched in Summer 2023</p>
+      <p>"Best decision we made! The smart matching helped us find compatibility based on our departments and interests."</p>
+     </div>
+    </div>
+   </section>
+   <section class="features how-it-works">
+    <h2 class="section-title">How It Works</h2>
+    <div class="features-grid">
+     <div class="feature-card step-card">
+      <div class="feature-icon">
+       📝
+      </div>
+      <h3>Create Profile</h3>
+      <p>Sign up and create your profile with your details, department, and interests.</p>
+     </div>
+     <div class="feature-card step-card">
+      <div class="feature-icon">
+       ✅
+      </div>
+      <h3>Get Verified</h3>
+      <p>Admin reviews and verifies your profile to ensure authenticity and safety.</p>
+     </div>
+     <div class="feature-card step-card">
+      <div class="feature-icon">
+       🔍
+      </div>
+      <h3>Browse &amp; Like</h3>
+      <p>Browse verified profiles and like the ones you're interested in connecting with.</p>
+     </div>
+     <div class="feature-card step-card">
+      <div class="feature-icon">
+       💫
+      </div>
+      <h3>Get Matched</h3>
+      <p>When both like each other, it's a match! Contact information becomes visible.</p>
+     </div>
+    </div>
+   </section>
+   <footer>
+    <p>© 2025 BUBT Matrimony. All rights reserved.</p>
+    <p>Made with Abdullah Al Kawser ❤️ for the BUBT Community</p>
+   </footer>
+  </div><!-- REGISTER PAGE -->
+  <div id="registerPage" class="page-container">
+   <div class="auth-container">
+    <div class="auth-card">
+     <h2>Create Account</h2>
+     <div id="registerAlert"></div>
+     <form onsubmit="handleRegister(event)">
+      <div class="form-group"><label for="regName">Full Name</label> <input type="text" id="regName" required placeholder="Enter your full name">
+      </div>
+      <div class="form-group"><label for="regEmail">Email</label> <input type="email" id="regEmail" required placeholder="your.email@bubt.edu.bd">
+      </div>
+      <div class="form-group"><label for="regPassword">Password</label> <input type="password" id="regPassword" required placeholder="Create a strong password" minlength="6">
+      </div>
+      <div class="form-group"><label for="regGender">Gender</label> <select id="regGender" required> <option value="">Select Gender</option> <option value="Male">Male</option> <option value="Female">Female</option> </select>
+      </div>
+      <div class="form-group"><label for="regDepartment">Department</label> <select id="regDepartment" required> <option value="">Select Department</option> <option value="CSE">Computer Science &amp; Engineering</option> <option value="EEE">Electrical &amp; Electronic Engineering</option> <option value="BBA">Business Administration</option> <option value="English">English</option> <option value="Law">Law</option> <option value="Pharmacy">Pharmacy</option> </select>
+      </div>
+      <div class="form-group"><label for="regBatch">Batch</label> <input type="text" id="regBatch" required placeholder="e.g., Spring 2020">
+      </div>
+      <div class="form-group"><label for="regPhone">Phone Number</label> <input type="tel" id="regPhone" required placeholder="01XXXXXXXXX">
+      </div>
+      <div class="form-group"><label for="regAge">Age</label> <input type="number" id="regAge" required placeholder="Enter your age" min="18" max="60">
+      </div>
+      <div class="form-group"><label for="regHeight">Height</label> <input type="text" id="regHeight" required placeholder="e.g., 5'8&quot;">
+      </div>
+      <div class="form-group"><label for="regReligion">Religion</label> <input type="text" id="regReligion" required placeholder="Enter your religion">
+      </div>
+      <div class="form-group"><label for="regHometown">Hometown</label> <input type="text" id="regHometown" required placeholder="Enter your hometown">
+      </div>
+      <div class="form-group"><label for="regOccupation">Occupation</label> <input type="text" id="regOccupation" required placeholder="e.g., Student, Engineer">
+      </div>
+      <div class="form-group"><label for="regBio">Bio</label> <textarea id="regBio" placeholder="Tell us about yourself..."></textarea>
+      </div><button type="submit" class="neon-btn auth-btn">Create Account</button>
+      <div class="auth-footer">
+       Already have an account? <a href="#" onclick="showPage('login')">Sign In</a>
+      </div>
+     </form>
+    </div>
+   </div>
+  </div><!-- LOGIN PAGE -->
+  <div id="loginPage" class="page-container">
+   <div class="auth-container">
+    <div class="auth-card">
+     <h2>Welcome Back</h2>
+     <div id="loginAlert"></div>
+     <form onsubmit="handleLogin(event)">
+      <div class="form-group"><label for="loginEmail">Email</label> <input type="email" id="loginEmail" required placeholder="your.email@bubt.edu.bd">
+      </div>
+      <div class="form-group"><label for="loginPassword">Password</label> <input type="password" id="loginPassword" required placeholder="Enter your password">
+      </div><button type="submit" class="neon-btn auth-btn">Sign In</button>
+      <div class="auth-footer">
+       Don't have an account? <a href="#" onclick="showPage('register')">Create Account</a>
+      </div>
+     </form>
+    </div>
+   </div>
+  </div><!-- DASHBOARD PAGE -->
+  <div id="dashboardPage" class="page-container">
+   <div class="dashboard-container">
+    <div class="dashboard-header">
+     <h1>My Profile</h1>
+     <div class="profile-actions"><button class="neon-btn small-btn" onclick="showEditProfile()">Edit Profile</button> <button class="neon-btn neon-btn-outline small-btn" onclick="deleteAccount()">Delete Account</button>
+     </div>
+    </div>
+    <div id="dashboardContent"></div>
+   </div>
+  </div><!-- BROWSE PAGE -->
+  <div id="browsePage" class="page-container">
+   <div class="dashboard-container">
+    <h1 class="section-title" style="margin-bottom: 40px;">Browse Profiles</h1>
+    <div class="filters">
+     <h3>Filter Profiles</h3>
+     <div class="filter-row">
+      <div class="form-group"><label for="filterGender">Gender</label> <select id="filterGender" onchange="applyFilters()"> <option value="">All</option> <option value="Male">Male</option> <option value="Female">Female</option> </select>
+      </div>
+      <div class="form-group"><label for="filterDepartment">Department</label> <select id="filterDepartment" onchange="applyFilters()"> <option value="">All Departments</option> <option value="CSE">CSE</option> <option value="EEE">EEE</option> <option value="BBA">BBA</option> <option value="English">English</option> <option value="Law">Law</option> <option value="Pharmacy">Pharmacy</option> </select>
+      </div>
+      <div class="form-group"><label for="filterBatch">Batch</label> <input type="text" id="filterBatch" placeholder="e.g., Spring 2020" onchange="applyFilters()">
+      </div>
+     </div>
+    </div>
+    <div id="browseContent" class="profiles-grid"></div>
+   </div>
+  </div><!-- PROFILE PAGE -->
+  <div id="profilePage" class="page-container">
+   <div class="dashboard-container">
+    <div class="single-profile"><button class="neon-btn neon-btn-outline small-btn" onclick="showPage('browse')" style="margin-bottom: 25px;">← Back to Browse</button>
+     <div id="profileContent"></div>
+    </div>
+   </div>
+  </div><!-- FRIENDS PAGE -->
+  <div id="friendsPage" class="page-container">
+   <div class="dashboard-container">
+    <h1 class="section-title" style="margin-bottom: 50px;">My Friends</h1>
+    <div id="friendsContent" class="matches-grid"></div>
+   </div>
+  </div><!-- REQUESTS PAGE -->
+  <div id="requestsPage" class="page-container">
+   <div class="dashboard-container">
+    <h1 class="section-title" style="margin-bottom: 50px;">Friend Requests</h1>
+    <div id="requestsContent" class="matches-grid"></div>
+   </div>
+  </div><!-- MESSAGES PAGE -->
+  <div id="messagesPage" class="page-container">
+   <div class="dashboard-container">
+    <h1 class="section-title" style="margin-bottom: 40px;">💬 Messages</h1>
+    <div class="messages-container">
+     <div class="messages-sidebar">
+      <h3>Conversations</h3>
+      <div id="conversationList" class="conversation-list"></div>
+     </div>
+     <div class="chat-window">
+      <div id="chatContent"></div>
+     </div>
+    </div>
+   </div>
+  </div><!-- ADMIN PAGE -->
+  <div id="adminPage" class="page-container">
+   <div class="dashboard-container">
+    <h1 class="section-title" style="margin-bottom: 40px;">Admin Panel</h1>
+    <div class="admin-tabs"><button class="tab-btn active" onclick="showAdminTab('users')">All Users</button> <button class="tab-btn" onclick="showAdminTab('pending')">Pending Verification</button> <button class="tab-btn" onclick="showAdminTab('reports')">Reports</button>
+    </div>
+    <div id="adminContent"></div>
+   </div>
+  </div>
+  <script>
+    // Initialize localStorage
+    if (!localStorage.getItem('users')) {
+      localStorage.setItem('users', JSON.stringify([]));
+    }
+    if (!localStorage.getItem('friendRequests')) {
+      localStorage.setItem('friendRequests', JSON.stringify({}));
+    }
+    if (!localStorage.getItem('friends')) {
+      localStorage.setItem('friends', JSON.stringify({}));
+    }
+    if (!localStorage.getItem('blocked')) {
+      localStorage.setItem('blocked', JSON.stringify({}));
+    }
+    if (!localStorage.getItem('reports')) {
+      localStorage.setItem('reports', JSON.stringify([]));
+    }
+    if (!localStorage.getItem('messages')) {
+      localStorage.setItem('messages', JSON.stringify({}));
+    }
+
+    // Create admin and demo profiles
+    function createInitialData() {
+      const users = JSON.parse(localStorage.getItem('users'));
+      const adminExists = users.find(u => u.email === 'admin@bubt.com');
+      
+      if (!adminExists) {
+        const adminId = 1000000;
+        
+        // Admin account
+        users.push({
+          id: adminId,
+          name: 'Admin User',
+          email: 'admin@bubt.com',
+          password: 'admin123',
+          gender: 'Male',
+          department: 'Administration',
+          batch: 'Admin',
+          phone: '01700000000',
+          bio: 'System Administrator',
+          avatar: 'https://i.pravatar.cc/300?img=33',
+          verified: true,
+          isAdmin: true,
+          views: 0,
+          createdAt: Date.now(),
+          age: 30,
+          height: "5'10\"",
+          religion: 'Islam',
+          hometown: 'Dhaka',
+          occupation: 'Administrator'
+        });
+        
+        // 30 Demo profiles (15 male + 15 female)
+        const demoProfiles = [
+          // Males (15)
+          { id: 1000001, name: 'Rakib Ahmed', gender: 'Male', dept: 'CSE', batch: 'Spring 2020', bio: 'Passionate about technology and innovation. Love to code and solve problems.', img: 10, phone: '01712345601', age: 24, height: "5'10\"", religion: 'Islam', hometown: 'Dhaka', occupation: 'Software Engineer' },
+          { id: 1000002, name: 'Fahim Hassan', gender: 'Male', dept: 'EEE', batch: 'Fall 2020', bio: 'Future engineer looking to make a difference. Interested in IoT and AI.', img: 11, phone: '01712345602', age: 23, height: "5'9\"", religion: 'Islam', hometown: 'Chittagong', occupation: 'Student' },
+          { id: 1000003, name: 'Tamim Iqbal', gender: 'Male', dept: 'BBA', batch: 'Spring 2021', bio: 'Business enthusiast with a creative mindset. Love networking!', img: 12, phone: '01712345603', age: 22, height: "5'11\"", religion: 'Islam', hometown: 'Sylhet', occupation: 'Business Analyst' },
+          { id: 1000004, name: 'Sabbir Rahman', gender: 'Male', dept: 'CSE', batch: 'Fall 2021', bio: 'Aspiring software developer. Coffee lover and tech geek.', img: 13, phone: '01712345604', age: 22, height: "5'8\"", religion: 'Islam', hometown: 'Dhaka', occupation: 'Student' },
+          { id: 1000005, name: 'Mushfiqur Rahim', gender: 'Male', dept: 'EEE', batch: 'Spring 2019', bio: 'Engineering student passionate about robotics and automation.', img: 14, phone: '01712345605', age: 25, height: "5'7\"", religion: 'Islam', hometown: 'Rajshahi', occupation: 'Engineer' },
+          { id: 1000006, name: 'Shakib Al Hasan', gender: 'Male', dept: 'Law', batch: 'Fall 2019', bio: 'Love reading, traveling, and exploring new technologies.', img: 15, phone: '01712345606', age: 25, height: "5'10\"", religion: 'Islam', hometown: 'Khulna', occupation: 'Lawyer' },
+          { id: 1000007, name: 'Mahmudullah Riyad', gender: 'Male', dept: 'BBA', batch: 'Spring 2022', bio: 'Dedicated student with dreams of becoming an entrepreneur.', img: 16, phone: '01712345607', age: 21, height: "5'9\"", religion: 'Islam', hometown: 'Dhaka', occupation: 'Student' },
+          { id: 1000008, name: 'Taskin Ahmed', gender: 'Male', dept: 'CSE', batch: 'Fall 2022', bio: 'Sports enthusiast and tech lover. Always ready for new challenges.', img: 17, phone: '01712345608', age: 21, height: "6'0\"", religion: 'Islam', hometown: 'Comilla', occupation: 'Student' },
+          { id: 1000009, name: 'Mustafizur Rahman', gender: 'Male', dept: 'Pharmacy', batch: 'Spring 2020', bio: 'Focused on building a successful career in software industry.', img: 18, phone: '01712345609', age: 24, height: "5'8\"", religion: 'Islam', hometown: 'Dhaka', occupation: 'Pharmacist' },
+          { id: 1000010, name: 'Mehidy Hasan', gender: 'Male', dept: 'English', batch: 'Fall 2020', bio: 'Believer in hard work and dedication. Family oriented person.', img: 19, phone: '01712345610', age: 23, height: "5'9\"", religion: 'Islam', hometown: 'Barisal', occupation: 'Teacher' },
+          { id: 1000011, name: 'Liton Das', gender: 'Male', dept: 'CSE', batch: 'Spring 2021', bio: 'Love cricket and coding equally. Looking for a life partner.', img: 20, phone: '01712345611', age: 22, height: "5'7\"", religion: 'Hinduism', hometown: 'Dhaka', occupation: 'Student' },
+          { id: 1000012, name: 'Soumya Sarkar', gender: 'Male', dept: 'EEE', batch: 'Fall 2021', bio: 'Simple guy with big dreams. Value honesty and integrity.', img: 21, phone: '01712345612', age: 22, height: "5'10\"", religion: 'Islam', hometown: 'Mymensingh', occupation: 'Student' },
+          { id: 1000013, name: 'Rubel Hossain', gender: 'Male', dept: 'BBA', batch: 'Spring 2019', bio: 'Tech enthusiast exploring the world of machine learning.', img: 22, phone: '01712345613', age: 25, height: "5'11\"", religion: 'Islam', hometown: 'Dhaka', occupation: 'Marketing Manager' },
+          { id: 1000014, name: 'Imrul Kayes', gender: 'Male', dept: 'CSE', batch: 'Fall 2019', bio: 'Passionate about electrical systems and renewable energy.', img: 23, phone: '01712345614', age: 25, height: "5'9\"", religion: 'Islam', hometown: 'Rangpur', occupation: 'Software Engineer' },
+          { id: 1000015, name: 'Nazmul Hossain', gender: 'Male', dept: 'Law', batch: 'Spring 2022', bio: 'Business minded individual with strong family values.', img: 24, phone: '01712345615', age: 21, height: "5'8\"", religion: 'Islam', hometown: 'Dhaka', occupation: 'Student' },
+          
+          // Females (15)
+          { id: 1000016, name: 'Ayesha Siddika', gender: 'Female', dept: 'CSE', batch: 'Spring 2020', bio: 'Aspiring software engineer with a passion for web development.', img: 5, phone: '01812345601', age: 23, height: "5'4\"", religion: 'Islam', hometown: 'Dhaka', occupation: 'Software Developer' },
+          { id: 1000017, name: 'Fatema Khatun', gender: 'Female', dept: 'English', batch: 'Fall 2020', bio: 'Love to read, travel and explore new cultures. Family oriented.', img: 6, phone: '01812345602', age: 23, height: "5'3\"", religion: 'Islam', hometown: 'Chittagong', occupation: 'Teacher' },
+          { id: 1000018, name: 'Nusrat Jahan', gender: 'Female', dept: 'BBA', batch: 'Spring 2021', bio: 'Pursuing dreams in the field of technology and innovation.', img: 7, phone: '01812345603', age: 22, height: "5'5\"", religion: 'Islam', hometown: 'Dhaka', occupation: 'Student' },
+          { id: 1000019, name: 'Sadia Islam', gender: 'Female', dept: 'CSE', batch: 'Fall 2021', bio: 'Creative thinker and problem solver. Love art and music.', img: 8, phone: '01812345604', age: 22, height: "5'4\"", religion: 'Islam', hometown: 'Sylhet', occupation: 'Student' },
+          { id: 1000020, name: 'Mehjabin Akter', gender: 'Female', dept: 'EEE', batch: 'Spring 2019', bio: 'Passionate about education and making a positive impact.', img: 9, phone: '01812345605', age: 24, height: "5'3\"", religion: 'Islam', hometown: 'Dhaka', occupation: 'Engineer' },
+          { id: 1000021, name: 'Rumana Ahmed', gender: 'Female', dept: 'Pharmacy', batch: 'Fall 2019', bio: 'Ambitious and career-focused with strong family values.', img: 10, phone: '01812345606', age: 24, height: "5'5\"", religion: 'Islam', hometown: 'Khulna', occupation: 'Pharmacist' },
+          { id: 1000022, name: 'Salma Khatun', gender: 'Female', dept: 'Law', batch: 'Spring 2022', bio: 'Love photography, cooking and spending time with family.', img: 11, phone: '01812345607', age: 21, height: "5'2\"", religion: 'Islam', hometown: 'Dhaka', occupation: 'Student' },
+          { id: 1000023, name: 'Jahanara Alam', gender: 'Female', dept: 'CSE', batch: 'Fall 2022', bio: 'Believer in equality and women empowerment. Tech enthusiast.', img: 12, phone: '01812345608', age: 21, height: "5'4\"", religion: 'Islam', hometown: 'Rajshahi', occupation: 'Student' },
+          { id: 1000024, name: 'Fargana Hoque', gender: 'Female', dept: 'BBA', batch: 'Spring 2020', bio: 'Dedicated student aiming for a successful career in engineering.', img: 13, phone: '01812345609', age: 23, height: "5'6\"", religion: 'Islam', hometown: 'Dhaka', occupation: 'Marketing Executive' },
+          { id: 1000025, name: 'Nahida Akter', gender: 'Female', dept: 'English', batch: 'Fall 2020', bio: 'Simple, caring and family oriented. Love nature and traveling.', img: 14, phone: '01812345610', age: 23, height: "5'3\"", religion: 'Islam', hometown: 'Comilla', occupation: 'Teacher' },
+          { id: 1000026, name: 'Murshida Khatun', gender: 'Female', dept: 'Law', batch: 'Spring 2021', bio: 'Passionate about law and justice. Fighting for what is right.', img: 15, phone: '01812345611', age: 22, height: "5'5\"", religion: 'Islam', hometown: 'Dhaka', occupation: 'Student' },
+          { id: 1000027, name: 'Sobhana Mostary', gender: 'Female', dept: 'Pharmacy', batch: 'Fall 2021', bio: 'Pharmacy student with dreams of helping people through healthcare.', img: 16, phone: '01812345612', age: 22, height: "5'4\"", religion: 'Islam', hometown: 'Barisal', occupation: 'Student' },
+          { id: 1000028, name: 'Ritu Moni', gender: 'Female', dept: 'CSE', batch: 'Spring 2019', bio: 'Love to learn new things and meet new people. Friendly nature.', img: 17, phone: '01812345613', age: 24, height: "5'3\"", religion: 'Hinduism', hometown: 'Dhaka', occupation: 'Software Engineer' },
+          { id: 1000029, name: 'Shamima Sultana', gender: 'Female', dept: 'EEE', batch: 'Fall 2019', bio: 'Strong believer in education and personal growth.', img: 18, phone: '01812345614', age: 24, height: "5'4\"", religion: 'Islam', hometown: 'Mymensingh', occupation: 'Engineer' },
+          { id: 1000030, name: 'Lata Mondal', gender: 'Female', dept: 'BBA', batch: 'Spring 2022', bio: 'Looking for a partner who respects and supports career goals.', img: 19, phone: '01812345615', age: 21, height: "5'5\"", religion: 'Hinduism', hometown: 'Rangpur', occupation: 'Student' }
+        ];
+        
+        demoProfiles.forEach(profile => {
+          users.push({
+            id: profile.id,
+            name: profile.name,
+            email: profile.name.toLowerCase().replace(/ /g, '.') + '@bubt.edu.bd',
+            password: 'demo123',
+            gender: profile.gender,
+            department: profile.dept,
+            batch: profile.batch,
+            phone: profile.phone,
+            bio: profile.bio,
+            avatar: 'https://i.pravatar.cc/300?img=' + profile.img,
+            verified: true,
+            isAdmin: false,
+            views: Math.floor(Math.random() * 100),
+            createdAt: Date.now() - Math.floor(Math.random() * 10000000),
+            age: profile.age,
+            height: profile.height,
+            religion: profile.religion,
+            hometown: profile.hometown,
+            occupation: profile.occupation
+          });
+        });
+        
+        localStorage.setItem('users', JSON.stringify(users));
+        
+        // Create friendships for admin (first 20 users)
+        const friends = JSON.parse(localStorage.getItem('friends'));
+        friends[adminId] = [];
+        
+        for (let i = 1000001; i <= 1000020; i++) {
+          friends[adminId].push(i);
+          if (!friends[i]) friends[i] = [];
+          friends[i].push(adminId);
+        }
+        
+        localStorage.setItem('friends', JSON.stringify(friends));
+      }
+    }
+
+    createInitialData();
+
+    let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+    let currentPage = 'home';
+    let currentProfileId = null;
+    let currentChatUserId = null;
+    let messageCheckInterval = null;
+
+    function updateNav() {
+      if (currentUser) {
+        document.getElementById('loginNav').style.display = 'none';
+        document.getElementById('registerNav').style.display = 'none';
+        document.getElementById('logoutNav').style.display = 'block';
+        document.getElementById('dashboardNav').style.display = 'block';
+        document.getElementById('browseNav').style.display = 'block';
+        document.getElementById('friendsNav').style.display = 'block';
+        document.getElementById('requestsNav').style.display = 'block';
+        document.getElementById('messagesNav').style.display = 'block';
+        
+        document.getElementById('userProfile').style.display = 'flex';
+        document.getElementById('navUserAvatar').src = currentUser.avatar;
+        document.getElementById('navUserName').textContent = currentUser.name.split(' ')[0];
+        
+        updateRequestBadge();
+        updateMessageBadge();
+        
+        if (currentUser.isAdmin) {
+          document.getElementById('adminNav').style.display = 'block';
+        }
+      } else {
+        document.getElementById('loginNav').style.display = 'block';
+        document.getElementById('registerNav').style.display = 'block';
+        document.getElementById('logoutNav').style.display = 'none';
+        document.getElementById('dashboardNav').style.display = 'none';
+        document.getElementById('browseNav').style.display = 'none';
+        document.getElementById('friendsNav').style.display = 'none';
+        document.getElementById('requestsNav').style.display = 'none';
+        document.getElementById('messagesNav').style.display = 'none';
+        document.getElementById('adminNav').style.display = 'none';
+        document.getElementById('userProfile').style.display = 'none';
+      }
+    }
+    
+    function updateRequestBadge() {
+      const requests = JSON.parse(localStorage.getItem('friendRequests'));
+      const myRequests = requests[currentUser.id] || [];
+      const badge = document.getElementById('requestBadge');
+      
+      if (myRequests.length > 0) {
+        badge.style.display = 'inline';
+        badge.textContent = myRequests.length;
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+
+    function updateMessageBadge() {
+      const messages = JSON.parse(localStorage.getItem('messages'));
+      const friends = JSON.parse(localStorage.getItem('friends'));
+      const myFriends = friends[currentUser.id] || [];
+      
+      let unreadCount = 0;
+      
+      myFriends.forEach(friendId => {
+        const chatKey = getChatKey(currentUser.id, friendId);
+        const chatMessages = messages[chatKey] || [];
+        unreadCount += chatMessages.filter(m => m.senderId === friendId && !m.read).length;
+      });
+      
+      const badge = document.getElementById('messageBadge');
+      if (unreadCount > 0) {
+        badge.style.display = 'inline';
+        badge.textContent = unreadCount;
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+
+    updateNav();
+
+    function showPage(page) {
+      const pages = ['home', 'register', 'login', 'dashboard', 'browse', 'profile', 'friends', 'requests', 'messages', 'admin'];
+      pages.forEach(p => {
+        document.getElementById(p + 'Page').classList.remove('active');
+      });
+      document.getElementById(page + 'Page').classList.add('active');
+      currentPage = page;
+
+      document.getElementById('navLinks').classList.remove('active');
+
+      // Clear message interval when leaving messages page
+      if (page !== 'messages' && messageCheckInterval) {
+        clearInterval(messageCheckInterval);
+        messageCheckInterval = null;
+      }
+
+      if (page === 'dashboard' && currentUser) {
+        loadDashboard();
+      } else if (page === 'browse' && currentUser) {
+        loadBrowse();
+      } else if (page === 'friends' && currentUser) {
+        loadFriends();
+      } else if (page === 'requests' && currentUser) {
+        loadRequests();
+      } else if (page === 'messages' && currentUser) {
+        loadMessages();
+      } else if (page === 'admin' && currentUser && currentUser.isAdmin) {
+        loadAdmin();
+      } else if (page === 'profile' && currentProfileId) {
+        loadProfile(currentProfileId);
+      }
+
+      if (!currentUser && ['dashboard', 'browse', 'friends', 'requests', 'messages', 'admin'].includes(page)) {
+        showPage('login');
+        showToast('Please login to access this page', 'error');
+      }
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('navLinks').classList.toggle('active');
+    }
+
+    function showToast(message, type = 'success') {
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    function handleRegister(event) {
+      event.preventDefault();
+      
+      const name = document.getElementById('regName').value;
+      const email = document.getElementById('regEmail').value;
+      const password = document.getElementById('regPassword').value;
+      const gender = document.getElementById('regGender').value;
+      const department = document.getElementById('regDepartment').value;
+      const batch = document.getElementById('regBatch').value;
+      const phone = document.getElementById('regPhone').value;
+      const age = document.getElementById('regAge').value;
+      const height = document.getElementById('regHeight').value;
+      const religion = document.getElementById('regReligion').value;
+      const hometown = document.getElementById('regHometown').value;
+      const occupation = document.getElementById('regOccupation').value;
+      const bio = document.getElementById('regBio').value;
+
+      const users = JSON.parse(localStorage.getItem('users'));
+      
+      if (users.find(u => u.email === email)) {
+        showToast('Email already registered', 'error');
+        return;
+      }
+
+      const avatarNum = gender === 'Male' ? Math.floor(Math.random() * 35) + 10 : Math.floor(Math.random() * 35) + 5;
+      
+      const newUser = {
+        id: Date.now(),
+        name,
+        email,
+        password,
+        gender,
+        department,
+        batch,
+        phone,
+        age: parseInt(age),
+        height,
+        religion,
+        hometown,
+        occupation,
+        bio,
+        avatar: `https://i.pravatar.cc/300?img=${avatarNum}`,
+        verified: false,
+        isAdmin: false,
+        views: 0,
+        createdAt: Date.now()
+      };
+
+      users.push(newUser);
+      localStorage.setItem('users', JSON.stringify(users));
+
+      showToast('Account created successfully! Please login.');
+      
+      setTimeout(() => {
+        showPage('login');
+      }, 1500);
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+
+      const users = JSON.parse(localStorage.getItem('users'));
+      const user = users.find(u => u.email === email && u.password === password);
+
+      if (user) {
+        currentUser = user;
+        localStorage.setItem('currentUser', JSON.stringify(user));
+        updateNav();
+        showPage('dashboard');
+        showToast('Welcome back, ' + user.name + '!');
+      } else {
+        showToast('Invalid email or password', 'error');
+      }
+    }
+
+    function logout() {
+      currentUser = null;
+      localStorage.removeItem('currentUser');
+      if (messageCheckInterval) {
+        clearInterval(messageCheckInterval);
+        messageCheckInterval = null;
+      }
+      updateNav();
+      showPage('home');
+      showToast('Logged out successfully');
+    }
+
+    function loadDashboard() {
+      const users = JSON.parse(localStorage.getItem('users'));
+      const user = users.find(u => u.id === currentUser.id);
+      
+      if (!user) return;
+
+      const html = `
+        <div class="user-profile-card">
+          <div class="profile-header">
+            <img src="${user.avatar}" alt="${user.name}" class="profile-avatar">
+            <div class="profile-info">
+              <h2>${user.name} ${user.verified ? '<span class="verified-badge">✓ Verified</span>' : '<span class="verified-badge" style="background: #666;">Pending</span>'}</h2>
+              <p><strong>Email:</strong> ${user.email}</p>
+              <p><strong>Gender:</strong> ${user.gender}</p>
+              <p><strong>Age:</strong> ${user.age || 'Not specified'}</p>
+              <p><strong>Height:</strong> ${user.height || 'Not specified'}</p>
+              <p><strong>Religion:</strong> ${user.religion || 'Not specified'}</p>
+              <p><strong>Hometown:</strong> ${user.hometown || 'Not specified'}</p>
+              <p><strong>Department:</strong> ${user.department}</p>
+              <p><strong>Batch:</strong> ${user.batch}</p>
+              <p><strong>Occupation:</strong> ${user.occupation || 'Not specified'}</p>
+              <p><strong>Phone:</strong> ${user.phone}</p>
+              <p><strong>Profile Views:</strong> ${user.views}</p>
+              <p style="margin-top: 20px;"><strong>Bio:</strong><br>${user.bio || 'No bio available'}</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('dashboardContent').innerHTML = html;
+    }
+
+    function showEditProfile() {
+      const users = JSON.parse(localStorage.getItem('users'));
+      const user = users.find(u => u.id === currentUser.id);
+      
+      const html = `
+        <div class="user-profile-card">
+          <h2 style="font-family: 'Orbitron', sans-serif; color: var(--neon-green); margin-bottom: 30px;">Edit Profile</h2>
+          <form onsubmit="saveProfile(event)">
+            <div class="form-group">
+              <label for="editName">Full Name</label>
+              <input type="text" id="editName" value="${user.name}" required>
+            </div>
+            <div class="form-group">
+              <label for="editEmail">Email</label>
+              <input type="email" id="editEmail" value="${user.email}" required>
+            </div>
+            <div class="form-group">
+              <label for="editGender">Gender</label>
+              <select id="editGender" required>
+                <option value="Male" ${user.gender === 'Male' ? 'selected' : ''}>Male</option>
+                <option value="Female" ${user.gender === 'Female' ? 'selected' : ''}>Female</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="editDepartment">Department</label>
+              <select id="editDepartment" required>
+                <option value="CSE" ${user.department === 'CSE' ? 'selected' : ''}>Computer Science & Engineering</option>
+                <option value="EEE" ${user.department === 'EEE' ? 'selected' : ''}>Electrical & Electronic Engineering</option>
+                <option value="BBA" ${user.department === 'BBA' ? 'selected' : ''}>Business Administration</option>
+                <option value="English" ${user.department === 'English' ? 'selected' : ''}>English</option>
+                <option value="Law" ${user.department === 'Law' ? 'selected' : ''}>Law</option>
+                <option value="Pharmacy" ${user.department === 'Pharmacy' ? 'selected' : ''}>Pharmacy</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="editBatch">Batch</label>
+              <input type="text" id="editBatch" value="${user.batch}" required>
+            </div>
+            <div class="form-group">
+              <label for="editPhone">Phone Number</label>
+              <input type="tel" id="editPhone" value="${user.phone}" required>
+            </div>
+            <div class="form-group">
+              <label for="editAge">Age</label>
+              <input type="number" id="editAge" value="${user.age || ''}" required min="18" max="60">
+            </div>
+            <div class="form-group">
+              <label for="editHeight">Height</label>
+              <input type="text" id="editHeight" value="${user.height || ''}" required>
+            </div>
+            <div class="form-group">
+              <label for="editReligion">Religion</label>
+              <input type="text" id="editReligion" value="${user.religion || ''}" required>
+            </div>
+            <div class="form-group">
+              <label for="editHometown">Hometown</label>
+              <input type="text" id="editHometown" value="${user.hometown || ''}" required>
+            </div>
+            <div class="form-group">
+              <label for="editOccupation">Occupation</label>
+              <input type="text" id="editOccupation" value="${user.occupation || ''}" required>
+            </div>
+            <div class="form-group">
+              <label for="editBio">Bio</label>
+              <textarea id="editBio">${user.bio || ''}</textarea>
+            </div>
+            <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+              <button type="submit" class="neon-btn">Save Changes</button>
+              <button type="button" class="neon-btn neon-btn-outline" onclick="loadDashboard()">Cancel</button>
+            </div>
+          </form>
+        </div>
+      `;
+
+      document.getElementById('dashboardContent').innerHTML = html;
+    }
+
+    function saveProfile(event) {
+      event.preventDefault();
+      
+      const name = document.getElementById('editName').value;
+      const email = document.getElementById('editEmail').value;
+      const gender = document.getElementById('editGender').value;
+      const department = document.getElementById('editDepartment').value;
+      const batch = document.getElementById('editBatch').value;
+      const phone = document.getElementById('editPhone').value;
+      const age = document.getElementById('editAge').value;
+      const height = document.getElementById('editHeight').value;
+      const religion = document.getElementById('editReligion').value;
+      const hometown = document.getElementById('editHometown').value;
+      const occupation = document.getElementById('editOccupation').value;
+      const bio = document.getElementById('editBio').value;
+
+      const users = JSON.parse(localStorage.getItem('users'));
+      
+      const emailExists = users.find(u => u.email === email && u.id !== currentUser.id);
+      if (emailExists) {
+        showToast('This email is already registered!', 'error');
+        return;
+      }
+      
+      const userIndex = users.findIndex(u => u.id === currentUser.id);
+      
+      if (userIndex !== -1) {
+        users[userIndex].name = name;
+        users[userIndex].email = email;
+        users[userIndex].gender = gender;
+        users[userIndex].department = department;
+        users[userIndex].batch = batch;
+        users[userIndex].phone = phone;
+        users[userIndex].age = parseInt(age);
+        users[userIndex].height = height;
+        users[userIndex].religion = religion;
+        users[userIndex].hometown = hometown;
+        users[userIndex].occupation = occupation;
+        users[userIndex].bio = bio;
+        
+        localStorage.setItem('users', JSON.stringify(users));
+        currentUser = users[userIndex];
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        updateNav();
+        
+        loadDashboard();
+        showToast('Profile updated successfully!');
+      }
+    }
+
+    function deleteAccount() {
+      const modal = document.createElement('div');
+      modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 10000; display: flex; align-items: center; justify-content: center;';
+      modal.innerHTML = `
+        <div style="background: var(--glass-bg); border: 3px solid #ff0040; border-radius: 25px; padding: 50px; max-width: 450px; text-align: center;">
+          <h3 style="color: #ff0040; font-family: 'Orbitron', sans-serif; font-size: 28px; margin-bottom: 25px;">Delete Account?</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 35px; font-size: 16px;">This action cannot be undone. All your data will be permanently deleted.</p>
+          <div style="display: flex; gap: 18px; justify-content: center;">
+            <button class="neon-btn small-btn" style="background: #ff0040; box-shadow: 0 0 25px #ff0040;" onclick="confirmDelete()">Delete</button>
+            <button class="neon-btn neon-btn-outline small-btn" onclick="this.parentElement.parentElement.parentElement.remove()">Cancel</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    function confirmDelete() {
+      const users = JSON.parse(localStorage.getItem('users'));
+      const filteredUsers = users.filter(u => u.id !== currentUser.id);
+      localStorage.setItem('users', JSON.stringify(filteredUsers));
+      logout();
+      document.querySelector('[style*="position: fixed"]').remove();
+      showToast('Account deleted successfully');
+    }
+
+    function loadBrowse() {
+      const users = JSON.parse(localStorage.getItem('users'));
+      const otherUsers = users.filter(u => u.id !== currentUser.id);
+      
+      renderProfiles(otherUsers);
+    }
+
+    function applyFilters() {
+      const gender = document.getElementById('filterGender').value;
+      const department = document.getElementById('filterDepartment').value;
+      const batch = document.getElementById('filterBatch').value;
+
+      const users = JSON.parse(localStorage.getItem('users'));
+      let filtered = users.filter(u => u.id !== currentUser.id);
+
+      if (gender) filtered = filtered.filter(u => u.gender === gender);
+      if (department) filtered = filtered.filter(u => u.department === department);
+      if (batch) filtered = filtered.filter(u => u.batch.toLowerCase().includes(batch.toLowerCase()));
+
+      renderProfiles(filtered);
+    }
+
+    function renderProfiles(profiles) {
+      if (profiles.length === 0) {
+        document.getElementById('browseContent').innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">😔</div>
+            <h3>No profiles found</h3>
+            <p>Try adjusting your filters</p>
+          </div>
+        `;
+        return;
+      }
+
+      const requests = JSON.parse(localStorage.getItem('friendRequests'));
+      const friends = JSON.parse(localStorage.getItem('friends'));
+      const myFriends = friends[currentUser.id] || [];
+
+      const html = profiles.map(user => {
+        const sentRequests = requests[user.id] || [];
+        const hasSentRequest = sentRequests.includes(currentUser.id);
+        const isFriend = myFriends.includes(user.id);
+        
+        return `
+        <div class="profile-card" onclick="viewProfile(${user.id})">
+          <img src="${user.avatar}" alt="${user.name}" class="profile-card-avatar">
+          <h3>${user.name} ${user.verified ? '✓' : ''}</h3>
+          <p><strong>Department:</strong> ${user.department}</p>
+          <p><strong>Batch:</strong> ${user.batch}</p>
+          <p><strong>Bio:</strong> ${user.bio ? user.bio.substring(0, 70) + '...' : 'No bio'}</p>
+          <div class="profile-card-actions">
+            ${isFriend ? `
+              <button class="neon-btn small-btn" style="width: 100%; margin-bottom: 10px; background: var(--neon-green); opacity: 0.7; cursor: default;">
+                ✓ Friends
+              </button>
+            ` : hasSentRequest ? `
+              <button class="neon-btn small-btn" style="width: 100%; margin-bottom: 10px; background: var(--neon-yellow); color: var(--dark-bg); cursor: default;">
+                ⏳ Request Sent
+              </button>
+            ` : `
+              <button class="neon-btn small-btn" onclick="sendFriendRequest(event, ${user.id})" style="width: 100%; margin-bottom: 10px;">👥 Add Friend</button>
+            `}
+            <div style="display: flex; gap: 10px; width: 100%;">
+              <button class="icon-btn" onclick="reportUser(event, ${user.id})" title="Report" style="flex: 1;">🚩</button>
+            </div>
+          </div>
+        </div>
+      `}).join('');
+
+      document.getElementById('browseContent').innerHTML = html;
+    }
+
+    function viewProfile(userId) {
+      currentProfileId = userId;
+      
+      const users = JSON.parse(localStorage.getItem('users'));
+      const userIndex = users.findIndex(u => u.id === userId);
+      if (userIndex !== -1) {
+        users[userIndex].views = (users[userIndex].views || 0) + 1;
+        localStorage.setItem('users', JSON.stringify(users));
+      }
+      
+      showPage('profile');
+      loadProfile(userId);
+    }
+
+    function loadProfile(userId) {
+      const users = JSON.parse(localStorage.getItem('users'));
+      const user = users.find(u => u.id === userId);
+      
+      if (!user) return;
+
+      const friends = JSON.parse(localStorage.getItem('friends'));
+      const myFriends = friends[currentUser.id] || [];
+      const isFriend = myFriends.includes(userId);
+      
+      const requests = JSON.parse(localStorage.getItem('friendRequests'));
+      const sentRequests = requests[userId] || [];
+      const hasSentRequest = sentRequests.includes(currentUser.id);
+
+      const html = `
+        <div class="single-profile-card">
+          <div class="profile-detail-header">
+            <img src="${user.avatar}" alt="${user.name}" class="profile-detail-avatar">
+            <div class="profile-detail-info">
+              <h1>${user.name} ${user.verified ? '<span class="verified-badge">✓ Verified</span>' : ''}</h1>
+              <div class="info-row">
+                <span class="info-label">Gender:</span>
+                <span class="info-value">${user.gender}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Age:</span>
+                <span class="info-value">${user.age || 'Not specified'}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Height:</span>
+                <span class="info-value">${user.height || 'Not specified'}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Religion:</span>
+                <span class="info-value">${user.religion || 'Not specified'}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Hometown:</span>
+                <span class="info-value">${user.hometown || 'Not specified'}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Department:</span>
+                <span class="info-value">${user.department}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Batch:</span>
+                <span class="info-value">${user.batch}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Occupation:</span>
+                <span class="info-value">${user.occupation || 'Not specified'}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Profile Views:</span>
+                <span class="info-value">${user.views || 0}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Bio:</span>
+              </div>
+              <p class="info-value" style="margin-top: 12px;">${user.bio || 'No bio available'}</p>
+              <div class="profile-actions-row">
+                ${isFriend ? `
+                  <button class="neon-btn small-btn" onclick="openChatFromProfile(${userId})">
+                    💬 Send Message
+                  </button>
+                ` : hasSentRequest ? `
+                  <button class="neon-btn small-btn" style="background: var(--neon-yellow); color: var(--dark-bg); cursor: default;">
+                    ⏳ Request Sent
+                  </button>
+                ` : `
+                  <button class="neon-btn small-btn" onclick="sendFriendRequestFromProfile(${userId})">
+                    👥 Add Friend
+                  </button>
+                `}
+                <button class="neon-btn neon-btn-outline small-btn" onclick="reportUser(event, ${userId})">🚩 Report</button>
+              </div>
+            </div>
+          </div>
+          ${isFriend ? `
+            <div class="contact-info">
+              <h3>Contact Information</h3>
+              <div class="info-row">
+                <span class="info-label">Email:</span>
+                <span class="info-value">${user.email}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Phone:</span>
+                <span class="info-value">${user.phone}</span>
+              </div>
+            </div>
+          ` : `
+            <div class="contact-info">
+              <div class="locked-message">
+                🔒 Contact information will be visible after ${user.gender === 'Male' ? 'he' : 'she'} accepts your friend request
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+
+      document.getElementById('profileContent').innerHTML = html;
+    }
+
+    function openChatFromProfile(friendId) {
+      showPage('messages');
+      setTimeout(() => {
+        openChat(friendId);
+      }, 100);
+    }
+
+    function sendFriendRequest(event, userId) {
+      event.stopPropagation();
+      
+      const requests = JSON.parse(localStorage.getItem('friendRequests'));
+      
+      if (!requests[userId]) requests[userId] = [];
+      
+      if (requests[userId].includes(currentUser.id)) {
+        showToast('Friend request already sent!', 'error');
+        return;
+      }
+      
+      const friends = JSON.parse(localStorage.getItem('friends'));
+      const myFriends = friends[currentUser.id] || [];
+      if (myFriends.includes(userId)) {
+        showToast('Already friends!', 'error');
+        return;
+      }
+      
+      requests[userId].push(currentUser.id);
+      localStorage.setItem('friendRequests', JSON.stringify(requests));
+      
+      showToast('Friend request sent! ✉️');
+      loadBrowse();
+    }
+
+    function sendFriendRequestFromProfile(userId) {
+      const requests = JSON.parse(localStorage.getItem('friendRequests'));
+      
+      if (!requests[userId]) requests[userId] = [];
+      
+      if (requests[userId].includes(currentUser.id)) {
+        showToast('Friend request already sent!', 'error');
+        return;
+      }
+      
+      const friends = JSON.parse(localStorage.getItem('friends'));
+      const myFriends = friends[currentUser.id] || [];
+      if (myFriends.includes(userId)) {
+        showToast('Already friends!', 'error');
+        return;
+      }
+      
+      requests[userId].push(currentUser.id);
+      localStorage.setItem('friendRequests', JSON.stringify(requests));
+      
+      showToast('Friend request sent! ✉️');
+      loadProfile(userId);
+    }
+
+    function acceptFriendRequest(requesterId) {
+      const friends = JSON.parse(localStorage.getItem('friends'));
+      
+      if (!friends[currentUser.id]) friends[currentUser.id] = [];
+      if (!friends[requesterId]) friends[requesterId] = [];
+      
+      friends[currentUser.id].push(requesterId);
+      friends[requesterId].push(currentUser.id);
+      
+      localStorage.setItem('friends', JSON.stringify(friends));
+      
+      const requests = JSON.parse(localStorage.getItem('friendRequests'));
+      const myRequests = requests[currentUser.id] || [];
+      const index = myRequests.indexOf(requesterId);
+      if (index > -1) {
+        myRequests.splice(index, 1);
+        requests[currentUser.id] = myRequests;
+        localStorage.setItem('friendRequests', JSON.stringify(requests));
+      }
+      
+      updateRequestBadge();
+      showToast('Friend request accepted! 🎉', 'match');
+      loadRequests();
+    }
+
+    function rejectFriendRequest(requesterId) {
+      const requests = JSON.parse(localStorage.getItem('friendRequests'));
+      const myRequests = requests[currentUser.id] || [];
+      const index = myRequests.indexOf(requesterId);
+      if (index > -1) {
+        myRequests.splice(index, 1);
+        requests[currentUser.id] = myRequests;
+        localStorage.setItem('friendRequests', JSON.stringify(requests));
+      }
+      
+      updateRequestBadge();
+      showToast('Friend request rejected');
+      loadRequests();
+    }
+
+    function reportUser(event, userId) {
+      event.stopPropagation();
+      
+      const modal = document.createElement('div');
+      modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 20px;';
+      modal.innerHTML = `
+        <div style="background: var(--glass-bg); border: 3px solid var(--neon-pink); border-radius: 25px; padding: 50px; max-width: 500px; width: 100%;">
+          <h3 style="color: var(--neon-pink); font-family: 'Orbitron', sans-serif; font-size: 28px; margin-bottom: 25px; text-align: center;">🚩 Report User</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 25px; font-size: 15px; text-align: center;">Please describe the reason for reporting this user</p>
+          <textarea id="reportReason" placeholder="কেন report করছেন? (Example: Fake profile, Inappropriate behavior, etc.)" style="width: 100%; min-height: 120px; padding: 15px; background: rgba(0, 255, 136, 0.05); border: 2px solid var(--neon-green); border-radius: 12px; color: var(--text-primary); font-family: 'Poppins', sans-serif; font-size: 15px; margin-bottom: 25px; resize: vertical;"></textarea>
+          <div style="display: flex; gap: 18px; justify-content: center;">
+            <button class="neon-btn small-btn" style="background: var(--neon-pink); box-shadow: 0 0 25px var(--neon-pink);" onclick="submitReport(${userId})">Submit Report</button>
+            <button class="neon-btn neon-btn-outline small-btn" onclick="this.parentElement.parentElement.parentElement.remove()">Cancel</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      
+      modal.querySelector('textarea').focus();
+    }
+    
+    function submitReport(userId) {
+      const reason = document.getElementById('reportReason').value.trim();
+      
+      if (!reason) {
+        showToast('Please enter a reason for reporting', 'error');
+        return;
+      }
+      
+      const reports = JSON.parse(localStorage.getItem('reports'));
+      reports.push({
+        id: Date.now(),
+        reporterId: currentUser.id,
+        reportedUserId: userId,
+        reason: reason,
+        timestamp: Date.now()
+      });
+      localStorage.setItem('reports', JSON.stringify(reports));
+      
+      document.querySelector('[style*="position: fixed"]').remove();
+      showToast('Report submitted to admin successfully');
+    }
+
+    function loadFriends() {
+      const users = JSON.parse(localStorage.getItem('users'));
+      const friends = JSON.parse(localStorage.getItem('friends'));
+      const myFriends = friends[currentUser.id] || [];
+      
+      const friendUsers = users.filter(u => myFriends.includes(u.id));
+
+      if (friendUsers.length === 0) {
+        document.getElementById('friendsContent').innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">👥</div>
+            <h3>No friends yet</h3>
+            <p>Send friend requests to connect with others!</p>
+            <button class="neon-btn" onclick="showPage('browse')" style="margin-top: 25px;">Browse Profiles</button>
+          </div>
+        `;
+        return;
+      }
+
+      const html = friendUsers.map(user => `
+        <div class="match-card">
+          <img src="${user.avatar}" alt="${user.name}" class="profile-card-avatar">
+          <h3>${user.name} ${user.verified ? '<span class="verified-badge" style="background: var(--neon-green); color: var(--dark-bg);">✓ Verified</span>' : ''}</h3>
+          <p><strong>Department:</strong> ${user.department}</p>
+          <p><strong>Batch:</strong> ${user.batch}</p>
+          <p><strong>Age:</strong> ${user.age || 'Not specified'}</p>
+          <p><strong>Height:</strong> ${user.height || 'Not specified'}</p>
+          <p><strong>Religion:</strong> ${user.religion || 'Not specified'}</p>
+          <p><strong>Hometown:</strong> ${user.hometown || 'Not specified'}</p>
+          <p><strong>Occupation:</strong> ${user.occupation || 'Not specified'}</p>
+          <div class="contact-info" style="margin-top: 20px;">
+            <p><strong>Email:</strong> ${user.email}</p>
+            <p><strong>Phone:</strong> ${user.phone}</p>
+          </div>
+          <button class="neon-btn small-btn" onclick="openChatFromFriends(${user.id})" style="width: 100%; margin-top: 15px; background: var(--neon-cyan);">💬 Send Message</button>
+          <button class="neon-btn neon-btn-outline small-btn" onclick="viewProfile(${user.id})" style="width: 100%; margin-top: 10px;">View Profile</button>
+        </div>
+      `).join('');
+
+      document.getElementById('friendsContent').innerHTML = html;
+    }
+
+    function openChatFromFriends(friendId) {
+      showPage('messages');
+      setTimeout(() => {
+        openChat(friendId);
+      }, 100);
+    }
+    
+    function loadRequests() {
+      const users = JSON.parse(localStorage.getItem('users'));
+      const requests = JSON.parse(localStorage.getItem('friendRequests'));
+      const myRequests = requests[currentUser.id] || [];
+      
+      const requestUsers = users.filter(u => myRequests.includes(u.id));
+
+      if (requestUsers.length === 0) {
+        document.getElementById('requestsContent').innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">📬</div>
+            <h3>No pending requests</h3>
+            <p>You'll see friend requests here when someone wants to connect!</p>
+          </div>
+        `;
+        return;
+      }
+
+      const html = requestUsers.map(user => `
+        <div class="match-card">
+          <span class="match-badge" style="background: var(--neon-cyan);">📨 Request</span>
+          <img src="${user.avatar}" alt="${user.name}" class="profile-card-avatar">
+          <h3>${user.name}</h3>
+          <p><strong>Department:</strong> ${user.department}</p>
+          <p><strong>Batch:</strong> ${user.batch}</p>
+          <p style="margin-top: 15px;">${user.bio ? user.bio.substring(0, 80) + '...' : 'No bio'}</p>
+          <div style="display: flex; gap: 12px; margin-top: 25px;">
+            <button class="neon-btn small-btn" onclick="acceptFriendRequest(${user.id})" style="flex: 1;">✓ Accept</button>
+            <button class="neon-btn neon-btn-outline small-btn" onclick="rejectFriendRequest(${user.id})" style="flex: 1;">✗ Reject</button>
+          </div>
+          <button class="neon-btn neon-btn-outline small-btn" onclick="viewProfile(${user.id})" style="width: 100%; margin-top: 12px;">View Profile</button>
+        </div>
+      `).join('');
+
+      document.getElementById('requestsContent').innerHTML = html;
+    }
+
+    // MESSAGING FUNCTIONS
+    function loadMessages() {
+      const friends = JSON.parse(localStorage.getItem('friends'));
+      const myFriends = friends[currentUser.id] || [];
+      
+      if (myFriends.length === 0) {
+        document.getElementById('conversationList').innerHTML = `
+          <div class="empty-state" style="padding: 30px 10px;">
+            <div class="empty-state-icon" style="font-size: 50px;">👥</div>
+            <p style="font-size: 13px;">No friends to chat with yet!</p>
+          </div>
+        `;
+        document.getElementById('chatContent').innerHTML = `
+          <div class="empty-chat">
+            <div class="empty-chat-icon">💬</div>
+            <h3>No Conversations</h3>
+            <p>Add friends to start messaging!</p>
+          </div>
+        `;
+        return;
+      }
+
+      renderConversationList();
+      
+      if (myFriends.length > 0 && !currentChatUserId) {
+        openChat(myFriends[0]);
+      }
+      
+      // Start auto-refresh for new messages (every 2 seconds)
+      if (messageCheckInterval) clearInterval(messageCheckInterval);
+      messageCheckInterval = setInterval(() => {
+        if (currentChatUserId) {
+          loadChatMessages(currentChatUserId);
+        }
+        renderConversationList();
+        updateMessageBadge();
+      }, 2000);
+    }
+
+    function renderConversationList() {
+      const users = JSON.parse(localStorage.getItem('users'));
+      const friends = JSON.parse(localStorage.getItem('friends'));
+      const myFriends = friends[currentUser.id] || [];
+      const messages = JSON.parse(localStorage.getItem('messages'));
+      
+      const conversationsHtml = myFriends.map(friendId => {
+        const friend = users.find(u => u.id === friendId);
+        if (!friend) return '';
+        
+        const chatKey = getChatKey(currentUser.id, friendId);
+        const chatMessages = messages[chatKey] || [];
+        const lastMessage = chatMessages[chatMessages.length - 1];
+        const unreadCount = chatMessages.filter(m => m.senderId === friendId && !m.read).length;
+        
+        return `
+          <div class="conversation-item ${currentChatUserId === friendId ? 'active' : ''}" onclick="openChat(${friendId})">
+            <img src="${friend.avatar}" alt="${friend.name}" class="conversation-avatar">
+            <div class="conversation-info">
+              <div class="conversation-name">${friend.name}</div>
+              <div class="conversation-preview">${lastMessage ? lastMessage.text.substring(0, 30) + '...' : 'Start a conversation'}</div>
+            </div>
+            ${unreadCount > 0 ? `<div class="unread-badge">${unreadCount}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+      
+      document.getElementById('conversationList').innerHTML = conversationsHtml || `
+        <div class="empty-state" style="padding: 30px 10px;">
+          <p style="font-size: 13px;">No conversations</p>
+        </div>
+      `;
+    }
+
+    function getChatKey(userId1, userId2) {
+      return userId1 < userId2 ? `${userId1}_${userId2}` : `${userId2}_${userId1}`;
+    }
+
+    function openChat(friendId) {
+      currentChatUserId = friendId;
+      renderConversationList();
+      
+      const users = JSON.parse(localStorage.getItem('users'));
+      const friend = users.find(u => u.id === friendId);
+      
+      if (!friend) return;
+      
+      const chatHtml = `
+        <div class="chat-header">
+          <img src="${friend.avatar}" alt="${friend.name}" class="chat-header-avatar">
+          <div class="chat-header-info">
+            <h3>${friend.name}</h3>
+            <div class="online-status">Active now</div>
+          </div>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-container">
+          <div class="chat-input-wrapper">
+            <textarea class="chat-input" id="messageInput" placeholder="Type your message..." rows="1" onkeypress="handleMessageKeyPress(event)"></textarea>
+            <button class="send-button" onclick="sendMessage()">➤</button>
+          </div>
+        </div>
+      `;
+      
+      document.getElementById('chatContent').innerHTML = chatHtml;
+      loadChatMessages(friendId);
+      
+      // Mark messages as read
+      markMessagesAsRead(friendId);
+      updateMessageBadge();
+      
+      // Auto-resize textarea
+      const textarea = document.getElementById('messageInput');
+      textarea.addEventListener('input', function() {
+        this.style.height = 'auto';
+        this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+      });
+    }
+
+    function loadChatMessages(friendId) {
+      const users = JSON.parse(localStorage.getItem('users'));
+      const messages = JSON.parse(localStorage.getItem('messages'));
+      const chatKey = getChatKey(currentUser.id, friendId);
+      const chatMessages = messages[chatKey] || [];
+      
+      const friend = users.find(u => u.id === friendId);
+      
+      const messagesHtml = chatMessages.map(msg => {
+        const isOwn = msg.senderId === currentUser.id;
+        const sender = isOwn ? currentUser : friend;
+        const time = new Date(msg.timestamp).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        
+        return `
+          <div class="message-group ${isOwn ? 'own' : ''}">
+            <img src="${sender.avatar}" alt="${sender.name}" class="message-avatar">
+            <div class="message-content">
+              <div class="message-bubble">${msg.text}</div>
+              <div class="message-time">${time}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      
+      const chatMessagesDiv = document.getElementById('chatMessages');
+      if (chatMessagesDiv) {
+        const shouldScroll = chatMessagesDiv.scrollHeight - chatMessagesDiv.scrollTop <= chatMessagesDiv.clientHeight + 100;
+        
+        chatMessagesDiv.innerHTML = messagesHtml || `
+          <div class="empty-chat">
+            <div class="empty-chat-icon" style="font-size: 60px;">👋</div>
+            <p style="color: var(--text-secondary);">Start your conversation!</p>
+          </div>
+        `;
+        
+        // Scroll to bottom only if user was already near bottom or on new message send
+        if (shouldScroll || messagesHtml) {
+          chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+        }
+      }
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('messageInput');
+      const text = input.value.trim();
+      
+      if (!text || !currentChatUserId) return;
+      
+      const messages = JSON.parse(localStorage.getItem('messages'));
+      const chatKey = getChatKey(currentUser.id, currentChatUserId);
+      
+      if (!messages[chatKey]) messages[chatKey] = [];
+      
+      messages[chatKey].push({
+        id: Date.now(),
+        senderId: currentUser.id,
+        text: text,
+        timestamp: Date.now(),
+        read: false
+      });
+      
+      localStorage.setItem('messages', JSON.stringify(messages));
+      
+      input.value = '';
+      input.style.height = 'auto';
+      
+      loadChatMessages(currentChatUserId);
+      renderConversationList();
+    }
+
+    function handleMessageKeyPress(event) {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        sendMessage();
+      }
+    }
+
+    function markMessagesAsRead(friendId) {
+      const messages = JSON.parse(localStorage.getItem('messages'));
+      const chatKey = getChatKey(currentUser.id, friendId);
+      const chatMessages = messages[chatKey] || [];
+      
+      chatMessages.forEach(msg => {
+        if (msg.senderId === friendId) {
+          msg.read = true;
+        }
+      });
+      
+      messages[chatKey] = chatMessages;
+      localStorage.setItem('messages', JSON.stringify(messages));
+    }
+
+    function loadAdmin() {
+      showAdminTab('users');
+    }
+
+    function showAdminTab(tab) {
+      const tabs = document.querySelectorAll('.tab-btn');
+      tabs.forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const users = JSON.parse(localStorage.getItem('users'));
+      
+      if (tab === 'users') {
+        const html = `
+          <div class="admin-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Department</th>
+                  <th>Verified</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${users.map(user => `
+                  <tr>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.department}</td>
+                    <td>${user.verified ? '✓ Yes' : '✗ No'}</td>
+                    <td>
+                      ${!user.verified ? `<button class="neon-btn table-btn" onclick="verifyUser(${user.id})">Verify</button>` : ''}
+                      ${!user.isAdmin ? `<button class="neon-btn neon-btn-outline table-btn" onclick="deleteUserAdmin(${user.id})">Delete</button>` : ''}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        document.getElementById('adminContent').innerHTML = html;
+      } else if (tab === 'pending') {
+        const pending = users.filter(u => !u.verified);
+        const html = `
+          <div class="admin-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Department</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${pending.length > 0 ? pending.map(user => `
+                  <tr>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.department}</td>
+                    <td>
+                      <button class="neon-btn table-btn" onclick="verifyUser(${user.id})">Verify</button>
+                      <button class="neon-btn neon-btn-outline table-btn" onclick="deleteUserAdmin(${user.id})">Delete</button>
+                    </td>
+                  </tr>
+                `).join('') : '<tr><td colspan="4" style="text-align: center; padding: 50px;">No pending verifications</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        `;
+        document.getElementById('adminContent').innerHTML = html;
+      } else if (tab === 'reports') {
+        const reports = JSON.parse(localStorage.getItem('reports'));
+        const html = `
+          <div class="admin-table">
+            <table>
+              <thead>
+                <tr>
+                  <th>Reporter</th>
+                  <th>Reported User</th>
+                  <th>Reason</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${reports.length > 0 ? reports.map(report => {
+                  const reporter = users.find(u => u.id === report.reporterId);
+                  const reported = users.find(u => u.id === report.reportedUserId);
+                  return `
+                    <tr>
+                      <td>${reporter ? reporter.name : 'Unknown'}</td>
+                      <td>${reported ? reported.name : 'Unknown'}</td>
+                      <td style="max-width: 300px;">${report.reason || 'No reason provided'}</td>
+                      <td>${new Date(report.timestamp).toLocaleDateString()}</td>
+                      <td>
+                        <button class="neon-btn table-btn" onclick="viewProfile(${report.reportedUserId})">View</button>
+                        <button class="neon-btn neon-btn-outline table-btn" onclick="deleteUserAdmin(${report.reportedUserId})">Delete User</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('') : '<tr><td colspan="5" style="text-align: center; padding: 50px;">No reports</td></tr>'}
+              </tbody>
+            </table>
+          </div>
+        `;
+        document.getElementById('adminContent').innerHTML = html;
+      }
+    }
+
+    function verifyUser(userId) {
+      const users = JSON.parse(localStorage.getItem('users'));
+      const userIndex = users.findIndex(u => u.id === userId);
+      
+      if (userIndex !== -1) {
+        users[userIndex].verified = true;
+        localStorage.setItem('users', JSON.stringify(users));
+        loadAdmin();
+        showToast('User verified successfully');
+      }
+    }
+
+    function deleteUserAdmin(userId) {
+      const modal = document.createElement('div');
+      modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 10000; display: flex; align-items: center; justify-content: center;';
+      modal.innerHTML = `
+        <div style="background: var(--glass-bg); border: 3px solid #ff0040; border-radius: 25px; padding: 50px; max-width: 450px; text-align: center;">
+          <h3 style="color: #ff0040; font-family: 'Orbitron', sans-serif; font-size: 28px; margin-bottom: 25px;">Delete User?</h3>
+          <p style="color: var(--text-secondary); margin-bottom: 35px; font-size: 16px;">This will permanently delete this user's account.</p>
+          <div style="display: flex; gap: 18px; justify-content: center;">
+            <button class="neon-btn small-btn" style="background: #ff0040; box-shadow: 0 0 25px #ff0040;" onclick="confirmDeleteAdmin(${userId})">Delete</button>
+            <button class="neon-btn neon-btn-outline small-btn" onclick="this.parentElement.parentElement.parentElement.remove()">Cancel</button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    }
+
+    function confirmDeleteAdmin(userId) {
+      const users = JSON.parse(localStorage.getItem('users'));
+      const filteredUsers = users.filter(u => u.id !== userId);
+      localStorage.setItem('users', JSON.stringify(filteredUsers));
+      document.querySelector('[style*="position: fixed"]').remove();
+      loadAdmin();
+      showToast('User deleted successfully');
+    }
+
+    if (currentUser) {
+      showPage('dashboard');
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a9b948d82d6ba5f',t:'MTc2NTAyMTk4MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
